@@ -29,10 +29,13 @@ BIN_DIR="${INSTALL_PREFIX}/bin"
 TARBALL_NAME="plastimatch-1.10.0-linux-x86_64.tar.gz"
 
 # Map version -> release tag / asset name
-if [ "${INSTALL_VERSION}" = "latest" ]; then
+# Normalize version: strip a leading "v" so both "1.0.0" and "v1.0.0" work
+INSTALL_VERSION_NORM="${INSTALL_VERSION#v}"
+
+if [ "${INSTALL_VERSION_NORM}" = "latest" ]; then
   RELEASE_URL="https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases/latest"
 else
-  RELEASE_URL="https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases/tags/v${INSTALL_VERSION}"
+  RELEASE_URL="https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases/tags/v${INSTALL_VERSION_NORM}"
 fi
 
 echo "==> plastimatch installer"
