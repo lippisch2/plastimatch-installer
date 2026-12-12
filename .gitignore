@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Temporary install artifacts
+*.tar.gz
+*.sha256
+/tmp/
